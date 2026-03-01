@@ -1,3 +1,5 @@
+import random
+
 # Logica para la generacion del laberinto y estructura de validacion
 """
 === Constantes necesarias de direccion ===
@@ -37,9 +39,9 @@ def create_empty_maze(WIDTH, HEIGHT):
     """
     FULL_WALLS = 15
     maze = []
-    for _ in range(WIDTH):
-        WIDTH = [FULL_WALLS for _ in range(HEIGHT)]
-        maze.append(WIDTH)
+    for _ in range(HEIGHT):
+        row = [FULL_WALLS for _ in range(WIDTH)]
+        maze.append(row)
     return (maze)
 
 
@@ -71,9 +73,6 @@ def break_wall(maze, r1, c1, r2, c2, direction):
     maze[r1][c1] &= ~direction
     # romper pared celda vecina
     maze[r2][c2] &= ~opposite[direction]
-
-
-import random
 
 
 # Generador DFS
@@ -114,16 +113,16 @@ def validate_walls(maze):
             walls = maze[r][c]
 
             if r > 0:
-                if (walls & N) != (maze[r - 1][c] & S):
+                if (walls & N) and not (maze[r - 1][c] & S):
                     return (False)
             if r < rows - 1:
-                if (walls & S) != (maze[r + 1][c] & N):
+                if (walls & S) and not (maze[r + 1][c] & N):
                     return (False)
             if c > 0:
-                if (walls & W) != (maze[r][c - 1] & E):
+                if (walls & W) and not (maze[r][c - 1] & E):
                     return (False)
             if c < cols - 1:
-                if (walls & E) != (maze[r][c + 1] & W):
+                if (walls & E) and not (maze[r][c + 1] & W):
                     return (False)
     return (True)
 
