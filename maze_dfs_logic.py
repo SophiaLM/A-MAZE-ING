@@ -112,17 +112,19 @@ def validate_walls(maze):
         for c in range(cols):
             walls = maze[r][c]
 
+            # Si una pared existe en un lado pero no en el otro
+            # → inconsistencia → False.
             if r > 0:
-                if (walls & N) and not (maze[r - 1][c] & S):
+                if ((walls & N) > 0) != ((maze[r - 1][c] & S) > 0):
                     return (False)
             if r < rows - 1:
-                if (walls & S) and not (maze[r + 1][c] & N):
+                if ((walls & S) > 0) != ((maze[r + 1][c] & N) > 0):
                     return (False)
             if c > 0:
-                if (walls & W) and not (maze[r][c - 1] & E):
+                if ((walls & W) > 0) != ((maze[r][c - 1] & E) > 0):
                     return (False)
             if c < cols - 1:
-                if (walls & E) and not (maze[r][c + 1] & W):
+                if ((walls & E) > 0) != ((maze[r][c + 1] & W) > 0):
                     return (False)
     return (True)
 
